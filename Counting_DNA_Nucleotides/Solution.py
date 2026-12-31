@@ -1,8 +1,13 @@
 from collections import Counter
 
-dna = "AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTCTGTGTGGATTAAAAAAAGAGTGTCTGATAGCAGC"
-counts = Counter(dna.upper())
+# Read DNA sequence from input.txt
+with open("input.txt", "r") as file:
+    dna = file.read().strip().upper()
 
+# Count nucleotides
+counts = Counter(dna)
+
+# Print in Rosalind's required format
 print(" ".join(str(counts[b]) for b in "ACGT"))
 
 #Explanation:
